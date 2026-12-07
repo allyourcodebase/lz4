@@ -14,13 +14,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        zig-version: [master]
+        zig-version: [master latest]
         os: [ubuntu-latest, macos-latest, windows-latest]
-        include:
-          - zig-version: "0.14.0"
-            os: ubuntu-latest
-          - zig-version: "0.15.2"
-            os: ubuntu-latest
     runs-on: ${{ matrix.os }}
     steps:
       - name: Checkout

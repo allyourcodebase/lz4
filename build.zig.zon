@@ -1,7 +1,7 @@
 .{
     .name = .lz4,
     .version = "1.10.0-6",
-    .minimum_zig_version = "0.14.0",
+    .minimum_zig_version = "0.17.0",
     .dependencies = .{
         .lz4 = .{
             .url = "git+https://github.com/lz4/lz4.git?ref=v1.11.1#aa4647fad575d01a874aaaadcdbe8e6a40e072f5",

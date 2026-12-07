@@ -5,7 +5,7 @@ pub fn build(b: *std.Build) void {
     const target = b.standardTargetOptions(.{});
     const optimize = b.standardOptimizeOption(.{});
 
-    const linkage = b.option(std.builtin.LinkMode, "linkage", "Link mode") orelse .static;
+    const linkage = b.option(std.lang.LinkMode, "linkage", "Link mode") orelse .static;
     const strip = b.option(bool, "strip", "Omit debug information");
     const pic = b.option(bool, "pie", "Produce Position Independent Code");
 
@@ -23,7 +23,7 @@ pub fn build(b: *std.Build) void {
     b.installArtifact(lz4);
     lz4.root_module.addIncludePath(upstream.path("lib"));
     lz4.root_module.addCMacro("XXH_NAMESPACE", "LZ4_");
-    lz4.root_module.addCMacro("LZ4_DEBUG", if (optimize == std.builtin.OptimizeMode.Debug or optimize == std.builtin.OptimizeMode.ReleaseSafe) "1" else "0");
+    lz4.root_module.addCMacro("LZ4_DEBUG", if (optimize.runtimeSafety()) "1" else "0");
     lz4.installHeader(upstream.path("lib/lz4.h"), "lz4.h");
     lz4.installHeader(upstream.path("lib/lz4hc.h"), "lz4hc.h");
     lz4.installHeader(upstream.path("lib/lz4frame.h"), "lz4frame.h");
