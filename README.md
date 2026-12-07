@@ -21,5 +21,5 @@ const lz4_dependency = b.dependency("lz4", .{
     .target = target,
     .optimize = optimize,
 });
-your_exe.linkLibrary(lz4_dependency.artifact("lz4"));
+your_exe.root_module.linkLibrary(lz4_dependency.artifact("lz4"));
 ```
